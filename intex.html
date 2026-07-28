@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUZ — mening lug'atim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cover:#16202B;
+    --paper:#1F2C39;
+    --paper-alt:#283847;
+    --paper-line:#33465A;
+    --ink:#EDE6D2;
+    --ink-dim:#8FA0AC;
+    --brass:#C89B3C;
+    --brass-dim:#8A742F;
+    --teal:#4B9C8E;
+    --rust:#A6573C;
+    --serif:'Fraunces', Georgia, 'Iowan Old Style', serif;
+    --sans:'IBM Plex Sans', 'Segoe UI', Arial, sans-serif;
+    --mono:'IBM Plex Mono', 'Courier New', monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--cover);
+    color:var(--ink);
+    font-family:var(--sans);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--brass); color:var(--cover);}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:30;
+    display:flex; align-items:center; gap:20px;
+    padding:16px 28px;
+    background:linear-gradient(180deg, var(--cover) 70%, rgba(22,32,43,0.85));
+    border-bottom:1px solid var(--paper-line);
+    flex-wrap:wrap;
+  }
+  .brandmark{display:flex; align-items:center; gap:12px;}
+  .brandmark svg{flex-shrink:0;}
+  .wordmark{
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:28px;
+    letter-spacing:0.02em;
+    color:var(--ink);
+    white-space:nowrap;
+    line-height:1;
+  }
+  .wordmark span{color:var(--brass);}
+  .tagline{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--ink-dim);
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    margin-top:3px;
+  }
+  .topbar-right{
+    margin-left:auto;
+    display:flex; align-items:center; gap:14px;
+    flex-wrap:wrap;
+  }
+  .search-box{
+    background:var(--paper);
+    border:1px solid var(--paper-line);
+    border-radius:7px;
+    padding:9px 14px;
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:14px;
+    width:200px;
+    outline:none;
+    transition:border-color .15s;
+  }
+  .search-box::placeholder{color:var(--ink-dim);}
+  .search-box:focus{border-color:var(--brass);}
+  .progress-chip{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-dim);
+    border:1px solid var(--paper-line);
+    border-radius:20px;
+    padding:7px 14px;
+    white-space:nowrap;
+  }
+  .progress-chip b{color:var(--teal); font-weight:500;}
+  .mode-btn{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    background:var(--brass);
+    color:var(--cover);
+    border:none;
+    border-radius:20px;
+    padding:9px 18px;
+    cursor:pointer;
+    font-weight:600;
+    transition:transform .12s, background .15s;
+  }
+  .mode-btn:hover{transform:translateY(-1px); background:#dcae4a;}
+  .mode-btn.secondary{
+    background:transparent;
+    color:var(--ink);
+    border:1px solid var(--paper-line);
+  }
+  .mode-btn.secondary:hover{background:var(--paper-alt); border-color:var(--brass);}
+
+  /* ---------- Layout: spine + content ---------- */
+  .layout{
+    display:flex;
+    align-items:flex-start;
+    min-height:calc(100vh - 76px);
+  }
+
+  .spine{
+    position:sticky; top:76px;
+    display:flex;
+    flex-direction:column;
+    padding-top:18px;
+    flex-shrink:0;
+  }
+  .tab{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:var(--paper);
+    border:1px solid var(--paper-line);
+    border-left:none;
+    border-radius:0 8px 8px 0;
+    padding:11px 16px 11px 12px;
+    margin:3px 0;
+    margin-right:14px;
+    cursor:pointer;
+    transition:margin-right .18s, background .15s;
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.04em;
+    color:var(--ink-dim);
+    white-space:nowrap;
+  }
+  .tab .dot{width:8px; height:8px; border-radius:50%; flex-shrink:0;}
+  .tab:hover{margin-right:6px; color:var(--ink);}
+  .tab.active{
+    margin-right:0;
+    background:var(--paper-alt);
+    color:var(--ink);
+    border-color:var(--brass-dim);
+  }
+  .tab.active .dot{box-shadow:0 0 0 3px rgba(200,155,60,0.18);}
+
+  .content{
+    flex:1;
+    padding:32px 36px 80px;
+    max-width:1000px;
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    margin-bottom:22px;
+  }
+  .section-head h2{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:28px;
+    margin:0;
+  }
+  .section-head .count{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-dim);
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));
+    gap:16px;
+  }
+  .card{
+    perspective:1200px;
+    height:200px;
+    cursor:pointer;
+  }
+  .card-inner{
+    position:relative;
+    width:100%; height:100%;
+    transition:transform .5s cubic-bezier(.4,.2,.2,1);
+    transform-style:preserve-3d;
+  }
+  .card.flipped .card-inner{transform:rotateY(180deg);}
+  .card-face{
+    position:absolute; inset:0;
+    backface-visibility:hidden;
+    border-radius:10px;
+    border:1px solid var(--paper-line);
+    background:var(--paper);
+    padding:18px;
+    display:flex;
+    flex-direction:column;
+  }
+  .card-face.front{justify-content:space-between;}
+  .card-face.back{
+    transform:rotateY(180deg);
+    background:var(--paper-alt);
+    justify-content:flex-start;
+    overflow-y:auto;
+  }
+  .headword{
+    font-family:var(--serif);
+    font-size:23px;
+    font-weight:600;
+    color:var(--ink);
+    line-height:1.2;
+  }
+  .pos-tag{
+    font-family:var(--mono);
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--brass);
+    border:1px solid var(--brass-dim);
+    border-radius:4px;
+    padding:2px 7px;
+    align-self:flex-start;
+    margin-top:8px;
+  }
+  .flip-hint{
+    font-family:var(--mono);
+    font-size:10px;
+    color:var(--ink-dim);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+  .def{
+    font-size:13px;
+    line-height:1.5;
+    color:var(--ink);
+    margin:0 0 8px;
+  }
+  .example{
+    font-size:12px;
+    font-style:italic;
+    color:var(--ink-dim);
+    line-height:1.45;
+    margin:0 0 10px;
+    border-left:2px solid var(--brass-dim);
+    padding-left:8px;
+  }
+  .uz{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--teal);
+    margin:0 0 6px;
+  }
+  .syn{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--brass);
+    margin:0 0 12px;
+  }
+  .syn b{font-weight:500; color:var(--ink-dim); text-transform:uppercase; letter-spacing:0.04em; font-size:9px; margin-right:4px;}
+  .card-actions{
+    margin-top:auto;
+    display:flex; gap:6px;
+  }
+  .pill{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:0.03em;
+    border-radius:14px;
+    padding:5px 10px;
+    border:1px solid var(--paper-line);
+    background:transparent;
+    color:var(--ink-dim);
+    cursor:pointer;
+    transition:all .12s;
+  }
+  .pill:hover{border-color:var(--ink-dim);}
+  .pill.known{background:var(--teal); color:var(--cover); border-color:var(--teal); font-weight:500;}
+  .pill.learning{background:var(--rust); color:var(--cover); border-color:var(--rust); font-weight:500;}
+  .status-mark{
+    position:absolute; top:12px; right:12px;
+    width:9px; height:9px; border-radius:50%;
+  }
+
+  .quiz-wrap{
+    max-width:560px;
+    margin:20px auto 0;
+    text-align:center;
+  }
+  .quiz-score{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-dim);
+    margin-bottom:26px;
+  }
+  .quiz-score b{color:var(--brass);}
+  .quiz-prompt-label{
+    font-family:var(--mono);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    color:var(--ink-dim);
+    margin-bottom:10px;
+  }
+  .quiz-prompt{
+    font-family:var(--serif);
+    font-size:28px;
+    font-weight:600;
+    color:var(--brass);
+    margin-bottom:8px;
+  }
+  .quiz-context{
+    font-size:13.5px;
+    font-style:italic;
+    color:var(--ink-dim);
+    margin-bottom:30px;
+  }
+  .quiz-options{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+  .quiz-opt{
+    background:var(--paper);
+    border:1px solid var(--paper-line);
+    border-radius:8px;
+    padding:14px;
+    font-family:var(--sans);
+    font-size:14px;
+    color:var(--ink);
+    cursor:pointer;
+    transition:all .12s;
+    text-align:left;
+  }
+  .quiz-opt:hover{border-color:var(--brass); background:var(--paper-alt);}
+  .quiz-opt.correct{background:var(--teal); border-color:var(--teal); color:var(--cover); font-weight:600;}
+  .quiz-opt.wrong{background:var(--rust); border-color:var(--rust); color:var(--cover); font-weight:600;}
+  .quiz-opt[disabled]{cursor:default;}
+  .quiz-next{margin-top:26px;}
+  .quiz-done{font-family:var(--serif); font-size:24px; margin-bottom:10px;}
+
+  .empty-state{
+    font-family:var(--mono);
+    color:var(--ink-dim);
+    font-size:13px;
+    padding:40px 0;
+    text-align:center;
+  }
+
+  @media (max-width: 720px){
+    .spine{flex-direction:row; overflow-x:auto; position:static; padding:12px 12px 0;}
+    .tab{border-radius:8px; border-left:1px solid var(--paper-line); margin:0 6px 0 0;}
+    .tab:hover{margin-right:6px;}
+    .layout{flex-direction:column;}
+    .content{padding:20px 18px 60px;}
+    .topbar{padding:14px 16px;}
+    .search-box{width:140px;}
+    .quiz-options{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brandmark">
+    <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+      <circle cx="17" cy="17" r="16" stroke="#C89B3C" stroke-width="1.4"/>
+      <path d="M11 22 L17 10 L23 22" stroke="#EDE6D2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="13.3" y1="18" x2="20.7" y2="18" stroke="#C89B3C" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <div class="wordmark">A<span>U</span>Z</div>
+      <div class="tagline">mening lug'atim</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <input class="search-box" id="searchBox" type="text" placeholder="So'z qidirish...">
+    <div class="progress-chip" id="progressChip">0 / 0 <b>bilingan</b></div>
+    <button class="mode-btn secondary" id="quizToggle">Viktorina</button>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="spine" id="spine"></nav>
+  <main class="content" id="content"></main>
+</div>
+
+<script>
+const DATA = [
+  { id:'service', label:'Xizmat ko\'rsatish', color:'#C89B3C', words:[
+    {w:'customer', pos:'noun', def:'A person who buys goods or services from a business.', ex:'The shop stayed open late to serve one last customer.', uz:'mijoz', syn:'client'},
+    {w:'passenger', pos:'noun', def:'A person travelling in a vehicle, aircraft, or ship who is not driving or working there.', ex:'The bus can carry up to forty passengers at once.', uz:"yo'lovchi"},
+    {w:'staff', pos:'noun', def:'The group of people employed by an organisation to do a particular job.', ex:'The hotel staff were praised for their friendly service.', uz:'xodimlar', syn:'employees'},
+    {w:'receptionist', pos:'noun', def:'A person employed to greet visitors and answer calls at an office, hotel, or clinic.', ex:'The receptionist checked us in and handed over the room key.', uz:'resepsion xodimi, qabul qiluvchi'},
+    {w:'tour guide', pos:'noun', def:'A person who shows tourists around a place and explains its history or features.', ex:'Our tour guide pointed out landmarks we would have otherwise missed.', uz:"sayohat yo'lboshchisi (gid)"},
+    {w:'tourist', pos:'noun', def:'A person who travels to a place for pleasure or sightseeing.', ex:'The old town is packed with tourists during the summer months.', uz:'sayyoh', syn:'visitor'},
+    {w:'travel agent', pos:'noun', def:'A person or company that arranges trips, flights, and accommodation for travellers.', ex:'We booked the whole holiday through a local travel agent.', uz:"tur agenti, sayohat agenti"},
+    {w:'waiter', pos:'noun', def:'A person who serves food and drinks to customers in a restaurant.', ex:"The waiter recommended the soup as today's special.", uz:'ofitsiant', syn:'server'},
+  ]},
+  { id:'adjectives', label:'Sifatlar', color:'#4B9C8E', words:[
+    {w:'alternative', pos:'adj', def:'Available as another possibility or choice instead of the usual one.', ex:'They offered an alternative route because the main road was closed.', uz:"muqobil, boshqa variant", syn:'other'},
+    {w:'common', pos:'adj', def:'Occurring often or found in many places; not rare.', ex:'Traffic jams are common in the city centre during rush hour.', uz:'odatiy, keng tarqalgan', syn:'frequent'},
+    {w:'old-fashioned', pos:'adj', def:'Belonging to or characteristic of an earlier time; no longer modern.', ex:'Her grandmother still uses an old-fashioned sewing machine.', uz:'eskicha, eski uslubdagi', syn:'dated'},
+    {w:'reasonable', pos:'adj', def:'Fair and sensible, or not too expensive.', ex:'The hotel charged a reasonable price for such a central location.', uz:"maqbul, o'rtacha (narx)", syn:'fair'},
+    {w:'sufficient', pos:'adj', def:'Enough for a particular purpose.', ex:'We had sufficient supplies to last the whole trip.', uz:'yetarli', syn:'adequate'},
+    {w:'suitable', pos:'adj', def:'Right or appropriate for a particular situation or person.', ex:"This film isn't suitable for young children.", uz:"mos, to'g'ri keladigan", syn:'appropriate'},
+    {w:'traditional', pos:'adj', def:'Following long-established customs or beliefs.', ex:'The restaurant serves traditional dishes passed down for generations.', uz:"an'anaviy", syn:'conventional'},
+    {w:'unique', pos:'adj', def:'Being the only one of its kind; unlike anything else.', ex:'Each snowflake has a unique pattern.', uz:'noyob, yagona', syn:'individual'},
+  ]},
+  { id:'health', label:"Sog'lom ovqatlanish", color:'#A6573C', words:[
+    {w:'healthy diet', pos:'noun', def:'A balanced pattern of eating that provides the nutrients the body needs.', ex:'Doctors recommend a healthy diet rich in fruit and vegetables.', uz:"sog'lom ovqatlanish", syn:'balanced diet'},
+    {w:'shortage', pos:'noun', def:'A situation in which there is not enough of something that is needed.', ex:'The region is facing a serious water shortage this summer.', uz:'tanqislik, yetishmovchilik'},
+    {w:'malnutrition', pos:'noun', def:'A condition caused by not getting enough of the right kind of food.', ex:'Malnutrition among children remains a concern in some areas.', uz:"noto'g'ri ovqatlanish, oziqlanish yetishmasligi", syn:'undernourishment'},
+    {w:'famine', pos:'noun', def:'An extreme and widespread shortage of food.', ex:'Years of drought eventually led to famine in the region.', uz:'ocharchilik', syn:'starvation'},
+    {w:'nutritious', pos:'adj', def:'Containing substances the body needs to stay healthy.', ex:'A nutritious breakfast helps children concentrate at school.', uz:"to'yimli, foydali"},
+    {w:'vitamins', pos:'noun', def:'Natural substances found in food that are essential for health.', ex:'Citrus fruits are a good source of vitamins.', uz:'vitaminlar'},
+    {w:'busy', pos:'adj', def:'Having a lot to do, leaving little free time.', ex:'Busy parents often rely on quick meals during the week.', uz:'band'},
+    {w:'convenience foods', pos:'noun', def:'Pre-prepared food that requires little cooking or preparation time.', ex:'Convenience foods have become a staple for people with little time to cook.', uz:'tayyor ovqatlar'},
+    {w:'nourishing', pos:'adj', def:'Providing the substances necessary for growth and good health.', ex:'A bowl of nourishing soup is perfect on a cold day.', uz:'oziqlantiruvchi, foydali'},
+    {w:'shelves', pos:'noun', def:'Flat surfaces used for storing or displaying items, such as in a shop.', ex:'The shelves were stocked with imported snacks and drinks.', uz:'javonlar'},
+    {w:'instantly', pos:'adv', def:'Immediately, without any delay.', ex:'The noodles are ready almost instantly after adding hot water.', uz:'darhol, zudlik bilan'},
+    {w:'junk food', pos:'noun', def:'Food that is quick to eat but low in nutritional value.', ex:'Eating junk food too often can lead to weight gain.', uz:'zararli tez tayyor ovqat'},
+    {w:'processed food', pos:'noun', def:'Food that has been altered from its natural state, often with added preservatives.', ex:'Nutritionists advise cutting down on heavily processed food.', uz:'qayta ishlangan oziq-ovqat'},
+    {w:'wholefood', pos:'noun', def:'Food that has been processed or refined as little as possible.', ex:'The cafe specialises in wholefood dishes made from scratch.', uz:"tabiiy, qayta ishlanmagan oziq-ovqat"},
+    {w:'cereal products', pos:'noun', def:'Foods made from grains such as wheat, rice, or oats.', ex:'Cereal products form the basis of many traditional diets.', uz:"don mahsulotlari"},
+    {w:'intake', pos:'noun', def:'The amount of food, drink, or another substance taken into the body.', ex:'Doctors advise reducing daily salt intake.', uz:"iste'mol qilish miqdori"},
+    {w:'fibre', pos:'noun', def:'A substance in plant food that aids digestion but is not fully absorbed by the body.', ex:'Wholegrain bread is a good source of fibre.', uz:'kletchatka, oziq tolasi'},
+    {w:'cancers', pos:'noun', def:'Diseases caused by abnormal cell growth that can spread through the body.', ex:'Certain cancers have been linked to poor diet and lack of exercise.', uz:'saraton kasalliklari'},
+    {w:'antioxidants', pos:'noun', def:'Substances that protect cells from damage caused by harmful molecules.', ex:'Berries are rich in antioxidants.', uz:'antioksidantlar'},
+    {w:'effect', pos:'noun', def:'A change or result caused by an action or condition.', ex:'Poor sleep can have a negative effect on concentration.', uz:"ta'sir"},
+    {w:'significant', pos:'adj', def:'Important or large enough to be noticed or to matter.', ex:'There has been a significant increase in vegetable consumption.', uz:'muhim, sezilarli'},
+    {w:'quantities', pos:'noun', def:'Amounts of something, especially when measured or counted.', ex:'The factory produces snacks in huge quantities.', uz:'miqdorlar'},
+    {w:'dairy products', pos:'noun', def:'Foods made from milk, such as cheese, butter, and yoghurt.', ex:'Dairy products are a major source of calcium in many diets.', uz:'sut mahsulotlari'},
+    {w:'cholesterol', pos:'noun', def:'A fatty substance in the blood that, in excess, can harm the heart.', ex:'A diet high in fried food can raise cholesterol levels.', uz:'xolesterin'},
+    {w:'contributory factor', pos:'noun', def:'Something that helps cause or bring about a result.', ex:'Diet is considered a major contributory factor in heart disease.', uz:"sabab bo'luvchi omil"},
+    {w:'heart disease', pos:'noun', def:"A range of conditions that affect the heart's structure or function.", ex:'Regular exercise can lower the risk of heart disease.', uz:'yurak kasalligi'},
+    {w:'message', pos:'noun', def:'The main idea or point that someone is trying to communicate.', ex:"The campaign's message is simple: eat less sugar.", uz:"xabar, asosiy g'oya"},
+  ]},
+  { id:'age', label:'Yosh davrlari', color:'#8B7FD6', words:[
+    {w:'child', pos:'noun', def:'A young human being below the age of full physical development.', ex:'The park was full of children playing after school.', uz:'bola'},
+    {w:'infant', pos:'noun', def:'A very young child, especially one who has not yet learned to walk or talk.', ex:'The clinic offers regular check-ups for infants.', uz:"go'dak, chaqaloq", syn:'baby'},
+    {w:'baby', pos:'noun', def:'A very young child, especially from birth to around one year old.', ex:'The baby slept peacefully through the night.', uz:'chaqaloq'},
+    {w:'adolescent', pos:'noun', def:'A young person in the process of developing from a child into an adult.', ex:'Adolescents often seek more independence from their parents.', uz:"o'smir", syn:'teenager'},
+    {w:'toddler', pos:'noun', def:'A young child who has recently learned to walk, roughly one to three years old.', ex:'The toddler took her first wobbly steps across the room.', uz:"endi yura boshlagan bola (1-3 yosh)"},
+    {w:'youth', pos:'noun', def:'The period of life between childhood and adulthood, or young people in general.', ex:'Many of her closest friendships were formed in her youth.', uz:'yoshlar, yoshlik'},
+    {w:'youth hostel', pos:'noun', def:'Cheap, simple accommodation aimed mainly at young travellers.', ex:'We stayed in a youth hostel to save money during our trip.', uz:"yoshlar yotoqxonasi (arzon mehmonxona)"},
+    {w:'youth club', pos:'noun', def:'A place where young people can meet and take part in social activities.', ex:'The youth club organises sports and music evenings every week.', uz:'yoshlar klubi'},
+    {w:'youth culture', pos:'noun', def:'The shared behaviours, trends, and values of young people in a society.', ex:'Fashion and music are central to modern youth culture.', uz:'yoshlar madaniyati'},
+    {w:'teenager', pos:'noun', def:'A person aged between thirteen and nineteen years old.', ex:'Teenagers often spend hours on their phones with friends.', uz:"o'smir (13-19 yosh)", syn:'adolescent'},
+  ]},
+];
+
+const ALL_WORDS = DATA.flatMap(cat => cat.words.map(w => ({...w, cat: cat.id, color: cat.color})));
+const state = { activeCat: 'all', search: '', status: {}, quizMode: false, quizPool: [], quizIndex: 0, quizScore: 0, quizAnswered: false };
+
+function renderSpine(){
+  const spine = document.getElementById('spine');
+  const allTab = `<div class="tab ${state.activeCat==='all'?'active':''}" data-cat="all">
+      <span class="dot" style="background:var(--brass)"></span>Barchasi</div>`;
+  const tabs = DATA.map(cat => `
+    <div class="tab ${state.activeCat===cat.id?'active':''}" data-cat="${cat.id}">
+      <span class="dot" style="background:${cat.color}"></span>${cat.label}
+    </div>`).join('');
+  spine.innerHTML = allTab + tabs;
+  spine.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    state.activeCat = t.dataset.cat;
+    render();
+  }));
+}
+
+function updateProgress(){
+  const known = Object.values(state.status).filter(s => s === 'known').length;
+  document.getElementById('progressChip').innerHTML = `${known} / ${ALL_WORDS.length} <b>bilingan</b>`;
+}
+
+function statusColor(word){
+  const s = state.status[word];
+  if(s === 'known') return 'var(--teal)';
+  if(s === 'learning') return 'var(--rust)';
+  return 'transparent';
+}
+
+function renderGrid(){
+  const content = document.getElementById('content');
+  let words = state.activeCat === 'all' ? ALL_WORDS : ALL_WORDS.filter(w => w.cat === state.activeCat);
+  if(state.search.trim()){
+    const q = state.search.trim().toLowerCase();
+    words = words.filter(w => w.w.toLowerCase().includes(q) || w.uz.toLowerCase().includes(q));
+  }
+  const catLabel = state.activeCat === 'all' ? "Barcha so'zlar" : DATA.find(c => c.id === state.activeCat).label;
+
+  if(words.length === 0){
+    content.innerHTML = `<div class="section-head"><h2>${catLabel}</h2></div><div class="empty-state">Hech narsa topilmadi.</div>`;
+    return;
+  }
+
+  content.innerHTML = `
+    <div class="section-head"><h2>${catLabel}</h2><span class="count">${words.length} ta so'z</span></div>
+    <div class="grid">
+      ${words.map((word) => `
+        <div class="card" data-word="${word.w}">
+          <div class="card-inner">
+            <div class="card-face front">
+              <div class="status-mark" style="background:${statusColor(word.w)}"></div>
+              <div>
+                <div class="headword">${word.w}</div>
+                <div class="pos-tag">${word.pos}</div>
+              </div>
+              <div class="flip-hint">bosing → ma'nosi</div>
+            </div>
+            <div class="card-face back">
+              <p class="def">${word.def}</p>
+              <p class="example">"${word.ex}"</p>
+              <p class="uz">${word.uz}</p>
+              ${word.syn ? `<p class="syn"><b>Sinonim</b>${word.syn}</p>` : ''}
+              <div class="card-actions">
+                <button class="pill ${state.status[word.w]==='known'?'known':''}" data-action="known" data-word="${word.w}">Bilaman</button>
+                <button class="pill ${state.status[word.w]==='learning'?'learning':''}" data-action="learning" data-word="${word.w}">O'rganyapman</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  content.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      if(e.target.closest('.pill')) return;
+      card.classList.toggle('flipped');
+    });
+  });
+  content.querySelectorAll('.pill').forEach(pill => {
+    pill.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const word = pill.dataset.word;
+      const action = pill.dataset.action;
+      state.status[word] = state.status[word] === action ? undefined : action;
+      renderGrid();
+      updateProgress();
+    });
+  });
+}
+
+function pickQuizPool(){
+  const pool = state.activeCat === 'all' ? ALL_WORDS : ALL_WORDS.filter(w => w.cat === state.activeCat);
+  state.quizPool = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(10, pool.length));
+  state.quizIndex = 0;
+  state.quizScore = 0;
+  state.quizAnswered = false;
+}
+
+function renderQuiz(){
+  const content = document.getElementById('content');
+  if(state.quizPool.length === 0){
+    content.innerHTML = `<div class="empty-state">Bu bo'limda so'z yo'q.</div>`;
+    return;
+  }
+  if(state.quizIndex >= state.quizPool.length){
+    content.innerHTML = `
+      <div class="quiz-wrap">
+        <div class="quiz-done">Viktorina tugadi!</div>
+        <div class="quiz-score">Natija: <b>${state.quizScore} / ${state.quizPool.length}</b> to'g'ri</div>
+        <button class="mode-btn" id="quizRestart">Qayta boshlash</button>
+      </div>`;
+    document.getElementById('quizRestart').addEventListener('click', () => { pickQuizPool(); renderQuiz(); });
+    return;
+  }
+  const current = state.quizPool[state.quizIndex];
+  const wrongOptions = ALL_WORDS.filter(w => w.w !== current.w).sort(() => Math.random() - 0.5).slice(0, 3);
+  const options = [...wrongOptions, current].sort(() => Math.random() - 0.5);
+
+  content.innerHTML = `
+    <div class="quiz-wrap">
+      <div class="quiz-score">Savol <b>${state.quizIndex + 1}</b> / ${state.quizPool.length} &nbsp;·&nbsp; To'g'ri: <b>${state.quizScore}</b></div>
+      <div class="quiz-prompt-label">Bu so'z inglizchada qanday?</div>
+      <div class="quiz-prompt">${current.uz}</div>
+      <div class="quiz-context">${current.def}</div>
+      <div class="quiz-options">
+        ${options.map(opt => `<button class="quiz-opt" data-word="${opt.w}">${opt.w}</button>`).join('')}
+      </div>
+      <div class="quiz-next" style="display:none;">
+        <button class="mode-btn" id="quizNextBtn">Keyingisi →</button>
+      </div>
+    </div>
+  `;
+
+  content.querySelectorAll('.quiz-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if(state.quizAnswered) return;
+      state.quizAnswered = true;
+      const chosen = btn.dataset.word;
+      content.querySelectorAll('.quiz-opt').forEach(b => {
+        b.disabled = true;
+        if(b.dataset.word === current.w) b.classList.add('correct');
+        else if(b.dataset.word === chosen) b.classList.add('wrong');
+      });
+      if(chosen === current.w) state.quizScore++;
+      content.querySelector('.quiz-next').style.display = 'block';
+    });
+  });
+  const nextBtn = document.getElementById('quizNextBtn');
+  if(nextBtn){
+    nextBtn.addEventListener('click', () => {
+      state.quizIndex++;
+      state.quizAnswered = false;
+      renderQuiz();
+    });
+  }
+}
+
+function render(){
+  renderSpine();
+  updateProgress();
+  if(state.quizMode){
+    renderQuiz();
+  } else {
+    renderGrid();
+  }
+}
+
+document.getElementById('searchBox').addEventListener('input', (e) => {
+  state.search = e.target.value;
+  if(!state.quizMode) renderGrid();
+});
+
+document.getElementById('quizToggle').addEventListener('click', () => {
+  state.quizMode = !state.quizMode;
+  const btn = document.getElementById('quizToggle');
+  if(state.quizMode){
+    btn.textContent = 'Kartochkalarga qaytish';
+    btn.classList.remove('secondary');
+    pickQuizPool();
+  } else {
+    btn.textContent = 'Viktorina';
+    btn.classList.add('secondary');
+  }
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
